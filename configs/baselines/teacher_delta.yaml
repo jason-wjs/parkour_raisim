@@ -1,0 +1,11 @@
+# Encoder baseline: DELTA deformable terrain attention (3 layers, 4x8 candidates).
+base: ../base.yaml
+actor:
+  mode: teacher
+  encoder: delta
+  dmap: 3
+  encoder_kwargs:
+    x_range: [-0.5, 1.5]
+    y_range: [-0.56, 0.56]
+train:
+  iterations: 2500

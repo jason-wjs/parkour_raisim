@@ -1,0 +1,84 @@
+# Stage 2: Dual-Mode Context-Switched Parkour Teacher (35 Nm hardware envelope, zero-AMP).
+# - Flat (obsFrac = 0): calm ~0.88 m/s walk, <= 2.70 Hz cadence, soft knee > 0 deg, anti-phase arm swing.
+# - Obstacles (obsFrac -> 1 above 0.13 m): 1.65 m/s run-up, 2x move2goal drive, relaxed waist pitch & biomech penalties,
+#   full L2..L9 curriculum exposure across national-standard stairs (L8-L9), gaps (L4-L9), climb_up (L4-L9), stones (L5-L8).
+base: base.yaml
+env:
+  num_envs: 1024
+  num_threads: 20
+  actuator_profile: g1_35nm
+  curriculum: true
+  min_init_level: 2
+  max_init_level: 9
+  curriculum_steps: 48000
+  air_time_target: 0.36
+  air_time_anneal_steps: 128000
+  move2goal_vmax: 0.88
+  move2goal_polish_scale: 0.5
+  move2goal_obs_vmax: 1.65
+  obs_m2g_gain: 1.0
+  obs_waist_pitch_relax: true
+  obs_biomech_floor: 0.15
+  obs_scan_low: 0.13
+  free_arm_swing: true
+  action_jerk_coef: 0.5
+  polish_init_scale: 0.5
+  polish_start_steps: 38400
+  polish_end_steps: 57600
+  knee_shape_coef: 1.0
+  foot_edge_coef: 0.0
+  assist_max_force: 0.0
+  stand_prob: 0.14
+  terrain_probs: [0.08, 0.04, 0.16, 0.14, 0.20, 0.14, 0.05, 0.14, 0.05]
+  reward_weights:
+    position_tracking: 100.0
+    heading_tracking: 50.0
+    move2goal: 8.0
+    standatgoal: 5.0
+    early_termination: -500.0
+    undesired_spinning: -1.0
+    undesired_leaping: -2.0
+    undesired_non_foot_contacts: -1.0
+    undesired_stumbling: -1.0
+    undesired_slippage: -1.0
+    undesired_self_col: -1.0
+    base_roll_rate: -0.1
+    joint_regularization: -0.001
+    action_smoothness: -0.01
+    link_contact_forces: -1.0e-05
+    body_lin_acc: -0.001
+    joint_pos_limits: -1000.0
+    joint_vel_limits: -1.0
+    joint_torque_limits: -1.0
+    uppershaping: -1.0
+    foot_yaw: -1.0
+    feet_air_time: 24.0
+    wbam: -0.08
+    head_stab: -0.10
+    metabolic_power: -0.80
+    foot_impact: -0.22
+actor:
+  mode: teacher
+  encoder: ame_gaze
+  dmap: 3
+  encoder_kwargs:
+    crop_x: 12
+    crop_y: 10
+    roi_coef: 0.01
+    roi_margin: 0.45
+critic:
+  hidden_dim: 512
+  num_experts: 8
+algo:
+  name: ppo
+  num_steps: 32
+  epochs: 4
+  num_mini_batches: 4
+  desired_kl: 0.018
+  actor_mirror_coef: 0.5
+  actor_mirror_start_iter: 400
+  actor_mirror_ramp_iters: 200
+  actor_symmetry_aug: false
+train:
+  iterations: 1200
+  save_interval: 200

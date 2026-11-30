@@ -1,0 +1,40 @@
+# Build outputs
+/build/
+/build_v2/
+/deploy/bridge_g1/build/
+*.so
+*.o
+
+# Python & tooling caches
+/env
+/.venv*
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# Local assets, licenses, training runs, and exported bundles
+/runs/
+/work/
+/deployments/
+/vendor/
+/assets/
+/raisim2Lib/
+/license_probe/
+*.pt
+*.onnx
+*.jit
+*.npz
+/docs/*.ppm
+
+# Editor, OS, and local agent scratch
+.DS_Store
+*.swp
+.vscode/
+.idea/
+.claude/
+.codex/
+.cursor/
+.agent/

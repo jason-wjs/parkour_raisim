@@ -1,0 +1,47 @@
+# g1_udp_bridge config for the 23-DoF policy on a 29-motor-slot G1.
+# The g1_sparse.urdf has waist yaw, roll and pitch and fixed wrists.
+# All wrist slots and unused slots 29..34 are disabled on every command.
+# PyTorch is optional and is needed only by perception.py for neural-map policies.
+lowcmd_topic: "rt/lowcmd"
+lowstate_topic: "rt/lowstate"
+
+udp:
+  state_host: "127.0.0.1"   # runtime.py host (set to the PC IP when the bridge runs onboard and runtime on a PC)
+  state_port: 55001
+  cmd_bind_host: "127.0.0.1" # for tethered runtime use the onboard LAN IP or explicitly set 0.0.0.0
+  cmd_port: 55002
+  cmd_timeout_ms: 200       # missing commands latch damping until bridge restart
+  recvbuf_bytes: 1048576
+  sndbuf_bytes: 1048576
+
+freq:
+  physical_hz: 1000.0
+  state_decimation: 20      # 1000 / 20 = 50 Hz state publish (== policy control_dt 0.02 s)
+  state_publish_mode: "timer"
+
+low_level:
+  mode_pr: 0               # pitch/roll coordinates for ankle joint and effort limits
+  wait_lowstate_timeout_s: 0.0
+  release_motion_service: true
+  release_required: true
+  release_max_attempts: 5
+  release_sleep_s: 1.0
+
+# Canonical 23-DoF order shared with loco/contract.py and g1_sparse.urdf.
+motor_idx: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 22, 23, 24, 25]
+policy_joint_names: [
+  "left_hip_pitch_joint", "left_hip_roll_joint", "left_hip_yaw_joint", "left_knee_joint", "left_ankle_pitch_joint", "left_ankle_roll_joint",
+  "right_hip_pitch_joint", "right_hip_roll_joint", "right_hip_yaw_joint", "right_knee_joint", "right_ankle_pitch_joint", "right_ankle_roll_joint",
+  "waist_yaw_joint", "waist_roll_joint", "waist_pitch_joint",
+  "left_shoulder_pitch_joint", "left_shoulder_roll_joint", "left_shoulder_yaw_joint", "left_elbow_joint",
+  "right_shoulder_pitch_joint", "right_shoulder_roll_joint", "right_shoulder_yaw_joint", "right_elbow_joint"
+]
+
+# The 29 named G1 slots in the 35-slot hg LowCmd.
+real_joint_names: [
+  "left_hip_pitch_joint", "left_hip_roll_joint", "left_hip_yaw_joint", "left_knee_joint", "left_ankle_pitch_joint", "left_ankle_roll_joint",
+  "right_hip_pitch_joint", "right_hip_roll_joint", "right_hip_yaw_joint", "right_knee_joint", "right_ankle_pitch_joint", "right_ankle_roll_joint",
+  "waist_yaw_joint", "waist_roll_joint", "waist_pitch_joint",
+  "left_shoulder_pitch_joint", "left_shoulder_roll_joint", "left_shoulder_yaw_joint", "left_elbow_joint", "left_wrist_roll_joint", "left_wrist_pitch_joint", "left_wrist_yaw_joint",
+  "right_shoulder_pitch_joint", "right_shoulder_roll_joint", "right_shoulder_yaw_joint", "right_elbow_joint", "right_wrist_roll_joint", "right_wrist_pitch_joint", "right_wrist_yaw_joint"
+]

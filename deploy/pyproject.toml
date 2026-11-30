@@ -1,0 +1,17 @@
+[project]
+name = "parkour-g1-deploy"
+version = "0.2.0"
+description = "Runtime for the parkour_raisim 23-DoF G1 policy (UDP runtime, perception, sim2sim)"
+requires-python = ">=3.8"
+dependencies = ["numpy", "pyyaml", "onnxruntime"]
+
+[project.optional-dependencies]
+perception = ["torch"]   # optional; only the neural-map process loads PyTorch
+sim = ["mujoco>=3.1"]    # deploy/sim2sim.py, deploy/mujoco_model.py
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = []

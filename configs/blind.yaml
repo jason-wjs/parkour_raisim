@@ -1,0 +1,12 @@
+# Stage 1: blind LSIO natural gait on flat and mild rough terrain.
+base: base.yaml
+env:
+  terrain_probs: [0.5, 0.5, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+  max_init_level: 3
+actor:
+  mode: student
+  encoder: none
+noise:
+  map_z: 0.0
+train:
+  iterations: 1500
