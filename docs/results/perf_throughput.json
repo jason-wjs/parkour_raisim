@@ -1,0 +1,84 @@
+{
+  "device": "cuda",
+  "physics_measurement": "native batch step, including rewards and observations",
+  "physics": [
+    {
+      "num_envs": 256,
+      "num_threads": 8,
+      "transitions_per_s": 26441.33586618724,
+      "physics_steps_per_s": 105765.34346474896
+    },
+    {
+      "num_envs": 256,
+      "num_threads": 16,
+      "transitions_per_s": 33720.2447794613,
+      "physics_steps_per_s": 134880.9791178452
+    },
+    {
+      "num_envs": 256,
+      "num_threads": 20,
+      "transitions_per_s": 38910.0586662709,
+      "physics_steps_per_s": 155640.2346650836
+    },
+    {
+      "num_envs": 512,
+      "num_threads": 8,
+      "transitions_per_s": 27999.94595891865,
+      "physics_steps_per_s": 111999.7838356746
+    },
+    {
+      "num_envs": 512,
+      "num_threads": 16,
+      "transitions_per_s": 38357.60491872015,
+      "physics_steps_per_s": 153430.4196748806
+    },
+    {
+      "num_envs": 512,
+      "num_threads": 20,
+      "transitions_per_s": 46029.68149086665,
+      "physics_steps_per_s": 184118.7259634666
+    }
+  ],
+  "ppo": [
+    {
+      "config": "phase1_blind.yaml",
+      "num_envs": 512,
+      "num_threads": 20,
+      "num_mini_batches": 4,
+      "transitions_per_s": 11058.701953365247,
+      "collect_s": 0.7610814001411199,
+      "learn_s": 0.3500797516666353,
+      "peak_vram_gb": 0.45599985122680664
+    },
+    {
+      "config": "teacher_ame_dense.yaml",
+      "num_envs": 512,
+      "num_threads": 20,
+      "num_mini_batches": 8,
+      "transitions_per_s": 2459.1637258132114,
+      "collect_s": 1.0199884582310914,
+      "learn_s": 3.976832156442106,
+      "peak_vram_gb": 1.9189190864562988
+    },
+    {
+      "config": "teacher_ame_gaze.yaml",
+      "num_envs": 512,
+      "num_threads": 20,
+      "num_mini_batches": 4,
+      "transitions_per_s": 5040.097832907196,
+      "collect_s": 0.9028664682991803,
+      "learn_s": 1.5351814441382885,
+      "peak_vram_gb": 1.258779525756836
+    },
+    {
+      "config": "teacher_delta.yaml",
+      "num_envs": 512,
+      "num_threads": 20,
+      "num_mini_batches": 4,
+      "transitions_per_s": 5901.96711055689,
+      "collect_s": 0.9220473142340779,
+      "learn_s": 1.1599703876301646,
+      "peak_vram_gb": 1.033170223236084
+    }
+  ]
+}
