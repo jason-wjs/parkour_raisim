@@ -1,0 +1,102 @@
+{
+  "device": "cuda",
+  "physics_measurement": "native batch step, including rewards and observations",
+  "physics": [
+    {
+      "num_envs": 256,
+      "num_threads": 8,
+      "transitions_per_s": 39914.40206819074,
+      "physics_steps_per_s": 159657.60827276297
+    },
+    {
+      "num_envs": 256,
+      "num_threads": 16,
+      "transitions_per_s": 48548.77048055321,
+      "physics_steps_per_s": 194195.08192221285
+    },
+    {
+      "num_envs": 256,
+      "num_threads": 20,
+      "transitions_per_s": 52616.22375083128,
+      "physics_steps_per_s": 210464.89500332513
+    },
+    {
+      "num_envs": 512,
+      "num_threads": 8,
+      "transitions_per_s": 44954.77112349009,
+      "physics_steps_per_s": 179819.08449396037
+    },
+    {
+      "num_envs": 512,
+      "num_threads": 16,
+      "transitions_per_s": 53775.49664072004,
+      "physics_steps_per_s": 215101.98656288016
+    },
+    {
+      "num_envs": 512,
+      "num_threads": 20,
+      "transitions_per_s": 63799.13202144599,
+      "physics_steps_per_s": 255196.52808578397
+    },
+    {
+      "num_envs": 1024,
+      "num_threads": 8,
+      "transitions_per_s": 45996.88530018841,
+      "physics_steps_per_s": 183987.54120075365
+    },
+    {
+      "num_envs": 1024,
+      "num_threads": 16,
+      "transitions_per_s": 58134.689446206794,
+      "physics_steps_per_s": 232538.75778482718
+    },
+    {
+      "num_envs": 1024,
+      "num_threads": 20,
+      "transitions_per_s": 69793.89904540383,
+      "physics_steps_per_s": 279175.5961816153
+    }
+  ],
+  "ppo": [
+    {
+      "config": "blind.yaml",
+      "num_envs": 512,
+      "num_threads": 20,
+      "num_mini_batches": 4,
+      "transitions_per_s": 9821.811118847276,
+      "collect_s": 1.086479113335372,
+      "learn_s": 0.5816450036678967,
+      "peak_vram_gb": 0.8958005905151367
+    },
+    {
+      "config": "baselines/teacher_ame_dense.yaml",
+      "num_envs": 512,
+      "num_threads": 20,
+      "num_mini_batches": 8,
+      "transitions_per_s": 2813.770327345821,
+      "collect_s": 1.3037457176639389,
+      "learn_s": 4.519046512665227,
+      "peak_vram_gb": 2.546799659729004
+    },
+    {
+      "config": "teacher.yaml",
+      "num_envs": 512,
+      "num_threads": 20,
+      "num_mini_batches": 4,
+      "transitions_per_s": 5297.188796137518,
+      "collect_s": 1.2765063363331137,
+      "learn_s": 1.8164549740031362,
+      "peak_vram_gb": 1.7548489570617676
+    },
+    {
+      "config": "baselines/teacher_delta.yaml",
+      "num_envs": 512,
+      "num_threads": 20,
+      "num_mini_batches": 4,
+      "transitions_per_s": 5791.53232896304,
+      "collect_s": 1.369607272669479,
+      "learn_s": 1.459350431333102,
+      "peak_vram_gb": 1.6619014739990234
+    }
+  ]
+}

@@ -1,0 +1,302 @@
+{
+  "episodes": {
+    "emergency_stop": [
+      {
+        "seed": 50001,
+        "duration_s": 5.5,
+        "failure_reason": "",
+        "passed": false,
+        "pre_stop_speed_mps": 0.9636846118164963,
+        "pre_stop_progress_m": 2.1816985442919905,
+        "stop_latency_s": 0.72,
+        "final_speed_mps": 0.07574079606315083,
+        "final_drift_m": 0.3860700504189065
+      },
+      {
+        "seed": 50002,
+        "duration_s": 5.5,
+        "failure_reason": "",
+        "passed": true,
+        "pre_stop_speed_mps": 0.9593154160835813,
+        "pre_stop_progress_m": 2.139217970416375,
+        "stop_latency_s": 0.72,
+        "final_speed_mps": 0.00930449196380816,
+        "final_drift_m": 0.34600060756811574
+      },
+      {
+        "seed": 50003,
+        "duration_s": 5.5,
+        "failure_reason": "",
+        "passed": false,
+        "pre_stop_speed_mps": 0.9708223812275645,
+        "pre_stop_progress_m": 2.1599063053674454,
+        "stop_latency_s": 0.72,
+        "final_speed_mps": 0.10701970668110647,
+        "final_drift_m": 0.39827911628055923
+      },
+      {
+        "seed": 50004,
+        "duration_s": 5.5,
+        "failure_reason": "",
+        "passed": false,
+        "pre_stop_speed_mps": 0.9622196505864686,
+        "pre_stop_progress_m": 2.188575583073723,
+        "stop_latency_s": 0.72,
+        "final_speed_mps": 0.06840069544325743,
+        "final_drift_m": 0.38183554241103296
+      },
+      {
+        "seed": 50005,
+        "duration_s": 5.5,
+        "failure_reason": "",
+        "passed": false,
+        "pre_stop_speed_mps": 0.9566195602433797,
+        "pre_stop_progress_m": 2.071692217048118,
+        "stop_latency_s": 0.76,
+        "final_speed_mps": 0.09447099830842197,
+        "final_drift_m": 0.4055151102778757
+      },
+      {
+        "seed": 50006,
+        "duration_s": 5.5,
+        "failure_reason": "",
+        "passed": false,
+        "pre_stop_speed_mps": 0.9381292361825136,
+        "pre_stop_progress_m": 2.135718028131421,
+        "stop_latency_s": 0.68,
+        "final_speed_mps": 0.19278319715928466,
+        "final_drift_m": 0.30252389183517714
+      },
+      {
+        "seed": 50007,
+        "duration_s": 5.5,
+        "failure_reason": "",
+        "passed": false,
+        "pre_stop_speed_mps": 0.9569098403660614,
+        "pre_stop_progress_m": 2.192284414700018,
+        "stop_latency_s": 0.72,
+        "final_speed_mps": 0.06409414554231675,
+        "final_drift_m": 0.3740142700040448
+      },
+      {
+        "seed": 50008,
+        "duration_s": 5.5,
+        "failure_reason": "",
+        "passed": false,
+        "pre_stop_speed_mps": 0.9209019952625951,
+        "pre_stop_progress_m": 2.081514417251024,
+        "stop_latency_s": 0.8,
+        "final_speed_mps": 0.29072124062969723,
+        "final_drift_m": 0.30381720644622645
+      },
+      {
+        "seed": 50009,
+        "duration_s": 5.5,
+        "failure_reason": "",
+        "passed": false,
+        "pre_stop_speed_mps": 0.9412040929628941,
+        "pre_stop_progress_m": 2.1110150892058392,
+        "stop_latency_s": 0.68,
+        "final_speed_mps": 0.05787892218067512,
+        "final_drift_m": 0.3722337994231934
+      },
+      {
+        "seed": 50010,
+        "duration_s": 5.5,
+        "failure_reason": "",
+        "passed": true,
+        "pre_stop_speed_mps": 0.9208572716902514,
+        "pre_stop_progress_m": 2.0613862617676797,
+        "stop_latency_s": 0.7000000000000001,
+        "final_speed_mps": 0.12729626120929466,
+        "final_drift_m": 0.23504960170122893
+      }
+    ],
+    "turn_90": [
+      {
+        "seed": 50001,
+        "duration_s": 6.5,
+        "failure_reason": "",
+        "passed": true,
+        "final_dist_m": 0.2801226350187756,
+        "final_yaw_error_rad": 0.38818505631540257
+      },
+      {
+        "seed": 50002,
+        "duration_s": 6.5,
+        "failure_reason": "",
+        "passed": true,
+        "final_dist_m": 0.3249472389545246,
+        "final_yaw_error_rad": 0.35698075491495773
+      },
+      {
+        "seed": 50003,
+        "duration_s": 6.5,
+        "failure_reason": "",
+        "passed": true,
+        "final_dist_m": 0.19690459497895954,
+        "final_yaw_error_rad": 0.005517221332002276
+      },
+      {
+        "seed": 50004,
+        "duration_s": 6.5,
+        "failure_reason": "",
+        "passed": true,
+        "final_dist_m": 0.32321776698489046,
+        "final_yaw_error_rad": 0.19802765912879927
+      },
+      {
+        "seed": 50005,
+        "duration_s": 6.5,
+        "failure_reason": "",
+        "passed": true,
+        "final_dist_m": 0.2092624663049851,
+        "final_yaw_error_rad": 0.01306369997029222
+      },
+      {
+        "seed": 50006,
+        "duration_s": 6.5,
+        "failure_reason": "",
+        "passed": true,
+        "final_dist_m": 0.19266859493570065,
+        "final_yaw_error_rad": 0.003889296814358012
+      },
+      {
+        "seed": 50007,
+        "duration_s": 6.5,
+        "failure_reason": "",
+        "passed": true,
+        "final_dist_m": 0.30225043094154186,
+        "final_yaw_error_rad": 0.30492423492426646
+      },
+      {
+        "seed": 50008,
+        "duration_s": 6.5,
+        "failure_reason": "",
+        "passed": true,
+        "final_dist_m": 0.20937065532098975,
+        "final_yaw_error_rad": 0.025648827902453153
+      },
+      {
+        "seed": 50009,
+        "duration_s": 6.5,
+        "failure_reason": "",
+        "passed": true,
+        "final_dist_m": 0.22251926949554626,
+        "final_yaw_error_rad": 0.052663250517797966
+      },
+      {
+        "seed": 50010,
+        "duration_s": 6.5,
+        "failure_reason": "",
+        "passed": true,
+        "final_dist_m": 0.19907290228529245,
+        "final_yaw_error_rad": 0.0034228807509775194
+      }
+    ],
+    "push_recovery": [
+      {
+        "seed": 50001,
+        "duration_s": 8.0,
+        "failure_reason": "",
+        "passed": false,
+        "max_abs_y_m": 1.2811777412863619,
+        "forward_progress_m": 6.076258564814073
+      },
+      {
+        "seed": 50002,
+        "duration_s": 8.0,
+        "failure_reason": "",
+        "passed": true,
+        "max_abs_y_m": 0.7141812845240941,
+        "forward_progress_m": 6.000668429038581
+      },
+      {
+        "seed": 50003,
+        "duration_s": 8.0,
+        "failure_reason": "",
+        "passed": true,
+        "max_abs_y_m": 0.7673058276625546,
+        "forward_progress_m": 5.8622513705427535
+      },
+      {
+        "seed": 50004,
+        "duration_s": 8.0,
+        "failure_reason": "",
+        "passed": false,
+        "max_abs_y_m": 1.3394890142061822,
+        "forward_progress_m": 5.8508508689482355
+      },
+      {
+        "seed": 50005,
+        "duration_s": 8.0,
+        "failure_reason": "",
+        "passed": true,
+        "max_abs_y_m": 0.7387935466879514,
+        "forward_progress_m": 5.9158119684294785
+      },
+      {
+        "seed": 50006,
+        "duration_s": 8.0,
+        "failure_reason": "",
+        "passed": true,
+        "max_abs_y_m": 0.6034639324998772,
+        "forward_progress_m": 6.036854579241202
+      },
+      {
+        "seed": 50007,
+        "duration_s": 8.0,
+        "failure_reason": "",
+        "passed": true,
+        "max_abs_y_m": 0.48786683329695857,
+        "forward_progress_m": 5.9973655339049525
+      },
+      {
+        "seed": 50008,
+        "duration_s": 8.0,
+        "failure_reason": "",
+        "passed": true,
+        "max_abs_y_m": 0.6983012757582291,
+        "forward_progress_m": 5.915032421934527
+      },
+      {
+        "seed": 50009,
+        "duration_s": 8.0,
+        "failure_reason": "",
+        "passed": true,
+        "max_abs_y_m": 0.5858437794282605,
+        "forward_progress_m": 5.8620564428065265
+      },
+      {
+        "seed": 50010,
+        "duration_s": 8.0,
+        "failure_reason": "",
+        "passed": true,
+        "max_abs_y_m": 0.5976701248605719,
+        "forward_progress_m": 5.795509417884382
+      }
+    ]
+  },
+  "summary": {
+    "emergency_stop": {
+      "episodes": 10,
+      "success": 0.2
+    },
+    "turn_90": {
+      "episodes": 10,
+      "success": 1.0
+    },
+    "push_recovery": {
+      "episodes": 10,
+      "success": 0.8
+    }
+  },
+  "suite": "control",
+  "policy": "deployments/student_parkour_v05",
+  "seed": 50001,
+  "control_dt": 0.02,
+  "actuator_profile": "g1_35nm",
+  "oracle_map": false,
+  "lidar": true,
+  "deterministic_map": true
+}
