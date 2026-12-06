@@ -1,0 +1,12 @@
+# Encoder baseline: AME-2 dense attention over the full 26x15 privileged height map.
+base: ../base.yaml
+actor:
+  mode: teacher
+  encoder: ame_dense
+  dmap: 3
+  encoder_kwargs:
+    num_heads: 32
+algo:
+  num_mini_batches: 8
+train:
+  iterations: 2500

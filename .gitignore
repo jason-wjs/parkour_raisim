@@ -1,0 +1,47 @@
+# Build outputs
+/build/
+/build_v2/
+/deploy/bridge_g1/build/
+/deploy/bridge_g1/third_party
+*.so
+*.o
+
+# Python & tooling caches
+/env
+/.venv*
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# Third-party dependencies fetched by scripts/setup_deps.sh, RaiSim license, local outputs
+/raisim2Lib/
+/assets/*
+!/assets/g1/
+/assets/g1/*
+!/assets/g1/g1_sparse.urdf
+!/assets/g1/collision/
+*.raisim
+/runs/
+/deployments/
+/vendor/
+*.pt
+*.onnx
+*.jit
+*.npz
+*.log
+
+# Editor, OS, and local agent scratch
+.DS_Store
+*.swp
+.vscode/
+.idea/
+.claude/
+.codex/
+.cursor/
+.agent/
+.agents/
+.gemini/
+.t3/

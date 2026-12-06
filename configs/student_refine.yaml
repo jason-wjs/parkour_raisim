@@ -1,0 +1,22 @@
+# Stage 3b: High-difficulty L3..L8 Mid-360 Student refinement (IL + Dual-Mode RL polish).
+# Resume from a Stage 3 Student checkpoint with --override algo.teacher_path=runs/<teacher_run>/model_last.pt.
+base: student.yaml
+env:
+  min_init_level: 3
+  max_init_level: 8
+  move2goal_vmax: 0.82
+  move2goal_obs_vmax: 1.55
+  stand_prob: 0.18
+  terrain_probs: [0.10, 0.04, 0.16, 0.14, 0.20, 0.13, 0.05, 0.13, 0.05]
+algo:
+  lr: 0.0003
+  lr_min: 2.0e-5
+  lr_max: 0.0003
+  desired_kl: 0.025
+  imitation_coef: 0.016
+  repr_coef: 0.20
+  rl_switch_point: 900
+  switched_lr: 3.0e-5
+train:
+  iterations: 600
+  save_interval: 100

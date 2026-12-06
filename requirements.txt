@@ -1,0 +1,10 @@
+# Python 3.11 training / evaluation environment (tested versions in comments).
+# Install PyTorch for your CUDA version first (https://pytorch.org), e.g.:
+#   pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cu128
+torch>=2.10        # 2.10.0+cu128
+numpy>=2.0         # 2.4.2
+pyyaml>=6.0        # 6.0.3
+mujoco>=3.5        # 3.5.0 (sim2sim, benchmarks, MJCF export)
+onnx>=1.17         # 1.23.2 (scripts/export.py)
+onnxruntime>=1.20  # 1.32.0 (export check, deploy/runtime.py)
+opencv-python      # 5.0.0 (scripts/render_demo.py only)

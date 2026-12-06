@@ -1,0 +1,151 @@
+# Shared defaults. Experiments inherit with `base: base.yaml` and override ~15 lines.
+seed: 1
+device: cuda
+
+# Native GoalEnv configuration, serialized as indented block YAML.
+env:
+  num_envs: 1024
+  num_threads: 20
+  sim_dt: 0.005             # 200 Hz physics
+  decimation: 4             # 50 Hz policy
+  episode_seconds: 16.0     # timeout is a true terminal (finite horizon)
+  action_scale: 0.25        # q_des = clip(q0 + 0.25 * a, q_min, q_max)
+  actuator_profile: g1_35nm
+  action_clip: 10.0
+  # Upright nominal pose (omitting q0 / base_z0 falls back to the AME-2 contract pose C.Q0 / 0.78)
+  q0: [-0.16, 0, 0, 0.32, -0.16, 0, -0.16, 0, 0, 0.32, -0.16, 0, 0, 0, 0, 0.20, 0.16, 0, 0.45, 0.20, -0.16, 0, 0.45]
+  base_z0: 0.785
+  robot_file: g1_sparse.urdf
+  randomize: true
+  curriculum: true
+  curriculum_mode: ratchet  # ratchet | sgs_terrain (per-terrain Success-Guided Sampling, see docs/benchmarks.md)
+  sgs_target: 0.40          # Beta kernel target success rate (calibrated for stochastic training)
+  sgs_kappa: 4.0            # Beta kernel concentration
+  sgs_eps: 0.02             # Exploration/anti-forgetting floor
+  sgs_window: 64            # Sliding episode window per (terrain, level)
+  sgs_min_samples: 8        # Warmup probe episodes per cell
+  sgs_frontier_margin: 1    # Allow frontier + margin (-1 disables masking)
+  sgs_frontier_thresh: 0.30 # Success rate threshold to advance frontier
+  min_init_level: 0
+  max_init_level: 0
+  fixed_kind: -1
+  fixed_level: -1
+  curriculum_steps: 48000   # iter 1500 at 32 steps/iter
+  air_time_target: 0.34     # s; morphs from dense linear (it 0..200) to convex u^2 peaking at 0.38-0.44s (~2 Hz)
+  air_time_anneal_steps: 51200  # iter 1600 at 32 steps/iter
+  move2goal_vmax: 1.05      # m/s; tapered to 0.75 * dist within 1.5 m of the goal
+  move2goal_polish_scale: 0.55  # smoothly tapers move2goal 8.0 -> 4.4 over polish_start..polish_end
+  move2goal_obs_vmax: 0.0   # obstacle speed cap in m/s, 0 keeps move2goal_vmax
+  free_arm_swing: false     # true: soft per-joint waist/arm shaping instead of pinning arms to q0
+  action_jerk_coef: 0.0     # 2nd-order action difference inside action_smoothness
+  polish_init_scale: 0.25   # wbam/head_stab/metabolic_power/foot_impact/jerk scale at polish_start_steps
+  polish_start_steps: 16000 # iter 500 at 32 steps/iter
+  polish_end_steps: 38400   # iter 1200 at 32 steps/iter
+  obs_biomech_floor: 1.0    # biomechanics scale at the top of the scan-range ramp, 1 keeps full penalties
+  obs_m2g_gain: 0.0
+  obs_waist_pitch_relax: false
+  obs_scan_low: 0.16        # start of the 0.19 m scan-range ramp
+  knee_shape_coef: 0.0
+  assist_max_force: 100.0
+  assist_steps: 12800       # iter 400 at 32 steps/iter
+  stand_prob: 0.1
+  enable_lidar: false       # Mid-360 ray casting at 10 Hz for the student
+  lidar_rays_per_scan: 4000
+  # flat, rough, stairs_up, stairs_down, gaps, stones, boxes, climb_up, climb_down
+  terrain_probs: [0.08, 0.08, 0.13, 0.10, 0.13, 0.14, 0.09, 0.17, 0.08]
+  reward_weights:           # One critic head per term, in contract.REWARD_NAMES order
+    position_tracking: 100.0
+    heading_tracking: 50.0
+    move2goal: 8.0
+    standatgoal: 5.0
+    early_termination: -500.0
+    undesired_spinning: -1.0
+    undesired_leaping: -8.0
+    undesired_non_foot_contacts: -1.0
+    undesired_stumbling: -1.0
+    undesired_slippage: -1.0
+    undesired_self_col: -1.0
+    base_roll_rate: -0.1
+    joint_regularization: -0.001
+    action_smoothness: -0.01
+    link_contact_forces: -1.0e-5
+    body_lin_acc: -0.001
+    joint_pos_limits: -1000.0
+    joint_vel_limits: -1.0
+    joint_torque_limits: -1.0
+    uppershaping: -1.0
+    foot_yaw: -1.0
+    feet_air_time: 8.0
+    wbam: 0.0
+    head_stab: 0.0
+    metabolic_power: 0.0
+    foot_impact: 0.0
+
+actor:
+  mode: teacher             # teacher: prop + lin_vel ; student: 20-step LSIO history, no lin_vel
+  encoder: none             # none | ame_dense | ame_gaze | delta
+  dmap: 3                   # 3 = [x,y,z] teacher map ; 4 = [x,y,z,log_unc] neural map
+  hist_len: 20
+  init_noise_std: 1.0
+  encoder_kwargs: {}
+
+critic:
+  hidden_dim: 512
+  num_experts: 8            # 1 = plain MLP
+
+algo:
+  name: ppo                 # ppo | ppo_il
+  num_steps: 32             # 1024 x 32, 4 epochs x 4 mini-batches
+  epochs: 4
+  num_mini_batches: 4
+  clip: 0.2
+  gamma: 0.99
+  lam: 0.95
+  value_coef: 1.0
+  clipped_value_loss: true
+  renorm_max_value_loss: 100.0
+  entropy_coef: 0.004
+  ent_coef_decay: 0.9999
+  min_ent_coef: 0.001
+  optimizer: muon           # muon | adamw
+  lr: 1.0e-3
+  lr_min: 1.0e-5
+  lr_max: 1.0e-3
+  schedule: adaptive
+  desired_kl: 0.015
+  max_grad_norm: 1.0
+  bf16: true
+  finite_horizon: true
+  critic_symmetry: true
+  actor_mirror_coef: 0.5    # ramps 0 -> 0.5 after iter 400 so early symmetry-breaking stays free
+  actor_mirror_start_iter: 400
+  actor_mirror_ramp_iters: 200
+  actor_symmetry_aug: false # keep on-policy PPO ratios; symmetry via delayed actor_mirror_coef + critic_symmetry
+
+noise:                      # uniform +- on actor observations (AME-2 levels)
+  enabled: true
+  ang_vel: 0.2
+  proj_g: 0.05
+  q: 0.01
+  dq: 1.5
+  lin_vel: 0.1
+  map_z: 0.05
+  map_z_ramp_iters: 2000    # map z noise curriculum 0 -> map_z
+
+perception:                 # student neural map (loco/perception/neural_map.py)
+  model_path: assets/neural_map/g1LivoxMapping_perframe.pt
+  chunk: 256
+  period_steps: 5
+  add_dr: true
+  drift_xyz: 0.03
+  outlier_ratio: 0.01
+  deterministic_fuse: false
+  overwrite_drop_m: 0.0
+  clean_source_ratio: 0.0
+  clean_source_noise: 0.02
+  clean_source_unc: 0.05
+  floor_square_m: 0.0
+
+train:
+  iterations: 5000
+  save_interval: 500

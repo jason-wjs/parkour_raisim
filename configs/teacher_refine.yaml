@@ -1,0 +1,20 @@
+# Stage 2b: High-difficulty L4..L9 Teacher refinement (resume from a Stage 2 teacher checkpoint).
+# Focuses obstacle curriculum on Tier 2/3 (L4..L9), moderates obstacle overspeed on stairs_down/stones,
+# relaxes leaping weight (-1.0) for climb_up/gaps, and tightens flat braking (vmax=0.85, stand_prob=0.16).
+base: teacher.yaml
+env:
+  min_init_level: 4
+  max_init_level: 9
+  air_time_anneal_steps: 128000
+  move2goal_vmax: 0.85
+  move2goal_obs_vmax: 1.50
+  stand_prob: 0.16
+  terrain_probs: [0.09, 0.03, 0.14, 0.16, 0.20, 0.15, 0.04, 0.15, 0.04]
+  reward_weights:
+    undesired_leaping: -1.0
+algo:
+  lr_max: 0.0002
+  desired_kl: 0.014
+train:
+  iterations: 600
+  save_interval: 200
